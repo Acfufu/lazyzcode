@@ -1,6 +1,6 @@
 # LazyZCode — 项目宪法（Agent 与贡献者必读）
 
-给 ZCode 造一个 lazycodex 同款的「AI 编码工作流纪律层」：让 AI 不只写代码，而是**计划 → 执行 → 拿证据 → 不做完不停**。本文件是本仓库的单一事实入口：ZCode 原生自动读取（无需任何配置），模型读完即可在本仓正确干活；细节引用 `docs/`，不在此复制。
+给 ZCode 造一个 lazycodex 同款的「AI 编码工作流纪律层」：让 AI 不只写代码，而是**计划 → 执行 → 拿证据 → 不做完不停**。本文件是本仓库的单一事实入口：ZCode 原生自动读取，模型读完即可正确干活；细节引用 `docs/`，不在此复制。
 
 
 ## 1. 北极星
@@ -8,11 +8,11 @@
 做 ZCode 版的 [lazycodex](https://github.com/code-yeongyu/lazycodex)（OmO 引擎的 Codex 发行版，MIT）。形态：**ZCode 插件 + 轻量 CLI（`lzy`）**——插件承载 skills/hooks/agents（纪律层），CLI 承载目标循环状态机与安装器。
 
 
-## 2. 当前状态（2026-10-28 短表；历史 → docs/history.md）
+## 2. 当前状态（2026-11-05；历史 → docs/history.md）
 
-- **已发布**：npm `lazyzcode` **0.6.2**（latest，2026-10-28）；983/983，三平台=CI（macOS 腿随版）。账本互斥/EPERM/D2/D3 随版；升级注见 CHANGELOG。
-- **本地在研**：托管进程生命周期（ADR-0041）；R0 未过，macOS ES 缺授权；进度 → docs/reports/reliability-r0-native-2026-10-25.md。
-- 发布/评审机械与报告库 → docs/release-checklist.md、docs/reviews/。
+- npm **0.6.2**（2026-10-28）；本批未发版。发布/评审 → docs/release-checklist.md、docs/reviews/。
+- **CI**：main/fork 已验收；PR07 发行验收下次；PR08 暂缓；PR09 草稿、模型禁用 → docs/reports/pr-pipeline-fork-acceptance-2026-11-05.md。
+- **生命周期**：ADR-0041；R0 未过、macOS ES 缺授权 → docs/reports/reliability-r0-native-2026-10-25.md。
 
 ## 3. 硬约束（ZCode v3.14.0 实锤复核 2026-09-19，设计前必读）：引擎 CLI `--version` 与壳版本分线不变、runtime 值随代际漂移〔0.16.5→0.16.9，「恒 0.16.5」证伪；判别轴=壳 Info.plist，引擎权威=Resources/glm/zcode.cjs --version〕；**输出面同样随代际漂移**——`plugins list --json` 0.16.5 出对象包封、0.16.9 出裸数组，lzy 侧由 `core/engine.js normalizePluginList` 唯一边界归一兜住（ADR-0021）；代际复核**须核 JSON 面，不能只核版本锚**（engine-3140-sync 只锚版本漏检教训）
 
@@ -61,6 +61,7 @@
 | #53 | SQLite 存储地板 | 三族迁 state.sqlite（内建零依赖），Node ≥24.0.0；SQL 层操作、单向迁移（ADR-0039，已发布；2026-10-23） |
 | #54 | 全局用量互斥 | JSONL 保留；空 SQLite 只作锁，累计快照锁内求差，spool 按事件隔离（ADR-0040，本地未发布，2026-10-25） |
 | #55 | 进程托管方向 | Windows 原生 helper＋Linux cgroup；macOS 原生 ES 先验授权，不切 VM；R0 未过（ADR-0041，2026-10-25） |
+| #56/7 | 瘦身归档 | 大件只归档（10-08 补录）；C+ 档 3.9G 四包、U4 缓行、归档=可复原非可运行（11-09） |
 
 其余 #1-#24 → docs/decisions.md。
 
@@ -83,21 +84,21 @@
 ## 7. 仓库地图
 
 ```
-AGENTS.md                    ← 本文件：单一事实入口（宪法）
+AGENTS.md                    ← 本文件：单一事实入口
 docs/
   research-*.md              ← 调研底稿
   history.md decisions.md debts.md    ← 历史里程碑档案 / 决策速查全表 / 挂帐单源账本
   reports/                   ← 报告中心（index+full/pm/dev）+ 逆向源码复核记录
-  guide/ developers/         ← 用户文档 + 开发者图文页（lazycodex.ai/docs 同构，双语；Pages 内容源）
+  guide/ developers/         ← 用户文档 + 开发者图文页（lazycodex.ai/docs 同构；Pages 内容源）
   _layouts/ _includes/ assets/ _config.yml index.md  ← GitHub Pages 骨架
-  spikes/p0-day1.md          ← P0 首日三 spike 结果
-  adr/0001..0040-*.md         ← 架构决策原文（§4 摘要/decisions.md 全表）
+  spikes/p0-day1.md          ← P0 首日三 spike
+  adr/0001..0040-*.md         ← 架构决策原文（索引=decisions.md 全表）
   reviews/ release-checklist.md  ← 评审报告/处置记录 + 发布清单（13 步含 Pages）；narrative-checklist.md=叙事面 checklist
   handoffs/ templates/        ← 安装价值校准交接/记录模板
-  diagnostics/               ← 运行环境诊断记录（钩子 env/PATH）
-plugin/ core/ cli/ test/ .github/  ← P0 骨架：插件载荷 / 共享逻辑 / lzy CLI + 契约测试（node:test 零依赖）+ CI 骨架
-scripts/docs-preview/        ← 文档站本地预览与校验工具链（dev-only 独立依赖）
-README.md（英）+ README.zh-CN.md（中）LICENSE CHANGELOG.md  ← 开源门面（lazycodex 同构双语）
+  diagnostics/               ← 运行环境诊断记录
+plugin/ core/ cli/ test/ .github/  ← 插件载荷 / 共享逻辑 / lzy CLI + 契约测试（node:test 零依赖）+ CI
+scripts/docs-preview/        ← 文档站本地预览与校验工具链
+README.md（英）+ README.zh-CN.md（中）LICENSE CHANGELOG.md  ← 开源门面（lazycodex 同构）
 artifacts/                   ← 本地产物（gitignore 不入库）
 ```
 

@@ -219,11 +219,9 @@ never inference). Keep any new role's output contract machine-checkable.
 **Trigger matching** lives in `plugin/hooks/trigger.js`, stratified on
 purpose:
 
-| Pattern | Fires |
-| --- | --- |
-| `/^\s*zw(?![a-z0-9_-])/i` | start of prompt only |
-| `/lazyzcode[：:]zw/i` | anywhere, full-width colon included |
-| `/(^|[^a-z0-9_-])(ulw|ultrawork)([^a-z0-9_-]|$)/i` | anywhere, word-bounded |
+- `/^\s*zw(?![a-z0-9_-])/i` — start of prompt only
+- `/lazyzcode[：:]zw/i` — anywhere, full-width colon included
+- `/(^|[^a-z0-9_-])(ulw|ultrawork)([^a-z0-9_-]|$)/i` — anywhere, word-bounded
 
 **Hook output contract:** only the Stop hook can continue a session, and only
 with `{continue:true, additionalContexts:[non-empty]}` (the engine's own

@@ -47,8 +47,8 @@
 | # | 项 | 性质 |
 |---|---|---|
 | D1 | 自测夹具写**真实**全局沙盒账本：`fx.*` 测试运行（project=临时目录）的落账/spool 混入 `~/.zcode/cli/lzy-usage/`——2026-10-15 人工清过一批假行（备份 `.bak-pollution-clean-20261015` 在案），2026-10-23 又漏入 pending spool `.spool-pending-fx.a1.r1.json`（error="disk full (fixture)"，重试成功即再污染）。修法=评审/计量自测经隔离 `sandboxUsageDir`（env 注入临时账本目录），spool 写点同走隔离 **已消费：fix-061-batch（2026-10-24）——LZY_SANDBOX_USAGE_DIR 接缝（cost.js sandboxUsageDir）＋六测试文件注入收口＋真实账本清污（2026-10.jsonl 445→444 剔第 368 行、备份 .bak-clean-20261024）＋spool 复活回执封死；红绿 F3/F4 在案** | 已关账 |
-| D2 | settleDispatch 交付墙钟 provenance 派生对非字符串入参退化为 `[object Object]`（fix-061-batch 评审 a1.r1 F-1，P3 非阻塞） | **已消费：随 0.6.2 发布（2026-10-28）**——对象／数组保形，字符串／null 兼容，不支持形状拒绝并回滚；回归测试随版，证据见[执行记录](reports/reliability-patch-2026-10-25.md) | 已关账 |
-| D3 | harvest 收尾日志硬编码 homedir，LZY_SANDBOX_USAGE_DIR 覆盖时误报目的地（fix-061-batch 评审 a1.r2 F-1，P3 非阻塞） | **已消费：随 0.6.2 发布（2026-10-28）**——复用实际目录解析＋Windows 路径分隔符；回归测试随版，证据见[执行记录](reports/reliability-patch-2026-10-25.md) | 已关账 |
+| D2 | settleDispatch 交付墙钟 provenance 派生对非字符串入参退化为 `[object Object]`（fix-061-batch 评审 a1.r1 F-1，P3 非阻塞） | **已消费：随 0.6.2 发布（2026-10-28）**——对象／数组保形，字符串／null 兼容，不支持形状拒绝并回滚；回归测试随版，证据见[执行记录](reports/reliability-patch-2026-10-25.md)（已关账） |
+| D3 | harvest 收尾日志硬编码 homedir，LZY_SANDBOX_USAGE_DIR 覆盖时误报目的地（fix-061-batch 评审 a1.r2 F-1，P3 非阻塞） | **已消费：随 0.6.2 发布（2026-10-28）**——复用实际目录解析＋Windows 路径分隔符；回归测试随版，证据见[执行记录](reports/reliability-patch-2026-10-25.md)（已关账） |
 
 ### E 线 · 文档站面（2026-12-12 页面重绘的技术债清点；底稿 = 本地对比页 `artifacts/pages-redraw/index.html`，gitignored）
 
@@ -56,7 +56,7 @@
 |---|---|---|
 | E1 | `docs/reports/` 下 4 张**预制静态 html**（`index.html` + pm / dev / full）不经任何布局、由 builder 整份复制，故留在自己的旧样式里：实测 CSS 规则 **75 条**（record 壳页 163）、`lang=zh-CN`、无主题开关、无 record 带，axe 违规浅色 **39 节点** color-contrast / 深色 **3 节点**——这是 record 换装后站内**唯一残留**的对比度违规面。**处置=不收编**：`docs/reports/review-against-reversed.md:7` 逐字把这四份列为「被复核对象」，`.lazyzcode/verify/` 下 62 份验收回执按路径引用 `lazyzcode-report-pm.html`——换外壳等于改动已归档的证据产物 | 定性已拍板，修法押后（触发 = 报告重生成时用同源 CSS 出稿，而非改历史文件） |
 | E2 | `docs/guide/en.md` 与 `zh.md` 两处 **`empty-table-header`**（窄屏 420×900 复测两主题各 1 条 × 2 节点）：表头首列 `<th>` 为空串，是内容侧 markdown 写法，非布局缺陷；record/首页两批页面均无此规则命中 | **已关账（2026-12-12 r6）**——补两列表头文案（`en.md:8` 填 Section / Jump to，`zh.md:7` 填 章节 / 直达），改动 2 文件 × 1 行；复测 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）与 **0/1**（developers）；前置读数 `empty-table-header:2` 见 `narrow-2026-12-12-r4.txt`，后置 `guide-th-2026-12-12-r6.txt` |
-| E3 | **表格单元格内的裸竖线静默吞内容**（GFM 与 kramdown 都在行内代码内部照样按竖线切列，超出表头列数的单元格直接丢弃，构建零报错）——一次性脚本查产物时撞到：本轮 r6 写的 E2 行「已关账」读数为 0，根因即单元格内 `docs/guide/en` 竖线 `zh.md` 这种写法。门已就位：`artifacts/pages-redraw/tools/check-table-pipes.mjs`（gitignored）扫 `docs/` 得 **249 张表 / 11 行列数与自身表头不符**，其中进产物的 **7 行 / 6 文件**：`debts.md:50`、`debts.md:51`（D2/D3 各多写一列，「已关账」不显示，处置文案被挤进「性质」列）；`developers/en.md:226`、`developers/zh.md:216`（正则行第二列「出现位置」说明整列消失，实测渲染只剩两个正则片段）；`research-crossplatform.md:108`、`research-lazycodex-to-zcode.md:86`（列被劈开、末列内容截断）；`spikes/v030-m3-report.md:24`（同型）。另 **4 行**位于 `_config.yml` 已排除的 `docs/reviews/`，不产物 | 既存内容债，**本轮只修自己新写的 E2 两行**（改为斜杠写法），他行一律不动；批量修法=转义竖线或改写措辞，可静态校验；该 check 尚未接进 `npm run check`（接入成本见对比页 knob 19） |
+| E3 | **表格单元格内的裸竖线静默吞内容**（GFM 与 kramdown 都在行内代码内部照样按竖线切列，超出表头列数的单元格直接丢弃，构建零报错）——一次性脚本查产物时撞到：本轮 r6 写的 E2 行「已关账」读数为 0，根因即单元格内 `docs/guide/en` 竖线 `zh.md` 这种写法。门已就位：`artifacts/pages-redraw/tools/check-table-pipes.mjs`（gitignored）扫 `docs/` 得 **249 张表 / 11 行列数与自身表头不符**，其中进产物的 **7 行 / 6 文件**：`debts.md:50`、`debts.md:51`（D2/D3 各多写一列，「已关账」不显示，处置文案被挤进「性质」列）；`developers/en.md:226`、`developers/zh.md:216`（正则行第二列「出现位置」说明整列消失，实测渲染只剩两个正则片段）；`research-crossplatform.md:108`、`research-lazycodex-to-zcode.md:86`（列被劈开、末列内容截断）；`spikes/v030-m3-report.md:24`（同型）。另 **4 行**位于 `_config.yml` 已排除的 `docs/reviews/`，不产物 | **已关账（2026-12-12 r10，按拍板扩到既存行）**——产物面 **7 行 / 6 文件**全部改成无竖线写法：`developers/en.md` 与 `zh.md` 的触发表从三行表格改为等文列表（正则原文逐字保留，表格消失即无从切列）；`research-crossplatform.md:108` 改写为「`tools/` 下的 ripgrep、bfs、ugrep」；`research-lazycodex-to-zcode.md:86` 把两个工具名拆成各自 code span；`spikes/v030-m3-report.md:24` 的 kind 取值改中文「取 … 或 …」；`debts.md:50`、`:51`（D2/D3）把多写的第四格并进处置格。**为什么不用反斜杠转义**：本机没有 kramdown 且不装 Ruby 工具链，转义在本地 marked 面可用、在 Pages 端会不会多显示一个反斜杠**未验**——所以选了两种渲染器都不依赖转义语义的改法。门已进 `npm run check` 第 4 条腿（`scripts/docs-preview/check-table-pipes.mjs`，零依赖、只 gate 产物面：实测 `tables 187 / mismatched 0 / off-site 4`），off-site 那 4 行（`docs/reviews/`，站点不建）只点名不 gate。〔**撤回本行上一版口径**：「本轮只修自己新写的 E2 两行、他行一律不动」与「该 check 尚未接进 `npm run check`」两句均已被 r10 拍板作废〕 |
 | E4 | **本轮新增的三条门全部只在本地链，CI 侧对这三类是敞开的**：`ci.yml` 的 docs 面只有两张 job——`docs-links`（`ci.yml:54` → `node scripts/check-docs-links.mjs`，同一注册在 `lzy.project.json:19` 的 check 清单）与 `docs-build`（`ci.yml:136-155`，真 Jekyll 建站 + `scripts/ci/run-checks.mjs`）。前者按自身文件头说明**跳过外部 http(s) 与 mailto URL**，所以 blob 绊线所核的那 114 条在 CI 里一条都不核；表格竖线与零外链两类 CI 完全不知情；`scripts/docs-preview` 的 `npm run check` 三条腿在 CI 没有任何调用点（全 7 张 job 逐条核过） | 待拍：接进 CI 有两条路（扩 `scripts/check-docs-links.mjs`，或给 `scripts/docs-preview` 单加一张 job），代价与取舍见对比页 knob 20；〔自我纠错：我在对比页曾把绊线说成"会被 CI 跑的"工具，那句已于 r9 点名撤回〕 |
 
 ---
@@ -80,7 +80,7 @@
 
 ## §3 已关账档案（防再议，只增不删）
 
-### 2026-12-12 文档站对账关账（页面重绘顺手修的五件，均已复测）
+### 2026-12-12 文档站对账关账（页面重绘顺手修的六件，均已复测）
 
 | 项 | 关账读数 |
 |---|---|
@@ -89,6 +89,7 @@
 | 本地标题口径与线上不同（线上 `jekyll-titles-from-headings` 用首个 H1，本地塞文件名） | builder 补 `firstHeading()`（跳过围栏、剥锚点后缀/链接/强调）；`<title>` **无重复**、116 张全部取 H1 |
 | 内容侧 92 条逃逸相对链接（77 条指 `docs/` 外仓库路径 + 9 条指仓库根文件 + 6 条指被排除目录）——线上同样是 404，是既存内容债而非重绘回归 | 改写 10 个 md 为 blob 绝对 URL；归一化逐字节比对证明**只有链接 target 变、正文未动**；抽 10 条生成的 blob URL 实测全 **200**；`scripts/docs-preview` 的 `npm run check` 首次 **exit 0**（`pages 120 / local links 1152 / broken 0`、`en 22/22`、`zh 22/22`）——此前长期红在 98。该 check 现为三条腿：`check-links` + `check-anchors` + 新增 `check-blob-links`（见 §2 S9） |
 | E2 内容侧 `empty-table-header`：`docs/guide/en.md` 与 `zh.md` 目录表首列 `<th>` 为空串，明暗两主题各命中 2 节点（`narrow-2026-12-12-r4.txt`）——record 壳页与首页无此命中，纯 markdown 写法 | 补表头文案（`en.md:8`、`zh.md:7` 各 1 行）；重建后 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）/ **0/1**（developers），证据 `guide-th-2026-12-12-r6.txt` |
+| 表格单元格内裸竖线静默吞内容（§1 E3）：产物面 **7 行 / 6 文件**的整列内容在页面上不存在，构建零报错——我自己 r6 写的那两行也算在内 | 全部改成无竖线写法（触发表改为等文列表、其余拆 code span 或改中文连接），新增 `scripts/docs-preview/check-table-pipes.mjs` 并接成 `npm run check` 第 4 条腿（按 `_config.yml` 的 `exclude:` 只 gate 产物面）；复测 12 跑（6 页 × 浅/深）全 **v=0**、内容探针 **12/12** 命中、行列数与自身表头全等；不用反斜杠转义的理由是本机无 kramdown、Pages 端表现未验；证据 `piperows-2026-12-12-r10.txt` |
 
 ### 2026-10-01 关账三件（grill Q2「三清八留」）
 

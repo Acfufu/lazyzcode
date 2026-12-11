@@ -105,7 +105,7 @@ case "process":  executionPort.run({command:{mode:"argv",
 | ZCode 桌面端 | 未装（新机；`where zcode` 空、`%LOCALAPPDATA%\Programs` 空） | 未装（`which zcode` 空、`/opt` 空） |
 | `npm i -g lazyzcode` | ✔ added 1 package (20s)；npm 生成双 shim `lzy` + `lzy.cmd` | ✔ 装入 `/usr/local/lib/node_modules/lazyzcode`；symlink shim `/usr/local/bin/lzy` |
 | `lzy doctor` | payload/hooks/node/state ✔；**hook-node ✖**（启动器链全落空）；platform ⚠ win32 | payload/hooks/node ✔；**hook-node ✔**（「PATH node 可用；启动器兜底解析：/bin/node」）；platform ⚠ linux |
-| 引擎落位（免安装取证） | 官方 win-arm64.exe 为 NSIS 安装器（CLI 免装不可列；落位探查留实现棒装后实测） | deb 布局实测：**`/opt/ZCode/resources/glm/zcode.cjs`**（12,615,227B）+ `.node-bundle-meta.json`（`"runtime":"electron-node"`）+ 捆绑 `packages/`（zcode-guide-plugin）与 `tools/ripgrep|bfs|ugrep`；GUI 入口 `usr/share/applications/zcode.desktop` |
+| 引擎落位（免安装取证） | 官方 win-arm64.exe 为 NSIS 安装器（CLI 免装不可列；落位探查留实现棒装后实测） | deb 布局实测：**`/opt/ZCode/resources/glm/zcode.cjs`**（12,615,227B）+ `.node-bundle-meta.json`（`"runtime":"electron-node"`）+ 捆绑 `packages/`（zcode-guide-plugin）与 `tools/` 下的 ripgrep、bfs、ugrep；GUI 入口 `usr/share/applications/zcode.desktop` |
 
 ### 3.3 关键推论
 

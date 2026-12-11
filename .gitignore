@@ -16,6 +16,9 @@ dist/
 # 本地产物目录（对比报告等工作文件，不入库）
 artifacts/
 
+# 大件瘦身归档（决策 #56/#57：只归档不入库，可复原非可运行；目录内含 MANIFEST.md 自述清单）
+artifacts-archive/
+
 .mem/
 .memignore
 .workbuddy

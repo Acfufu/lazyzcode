@@ -5,7 +5,7 @@
   "description": "Dev-only docs-site builder and checkers. Mirrors the Jekyll /docs GitHub Pages build (layouts, pretty permalinks, relative .md links, GFM heading slugs). Never shipped: the root package.json stays zero-dependency and the npm files whitelist excludes scripts/.",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node check-links.mjs && node check-anchors.mjs"
+    "check": "node check-links.mjs && node check-anchors.mjs && node check-blob-links.mjs"
   },
   "dependencies": {
     "marked": "^18.4.1",

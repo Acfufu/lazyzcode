@@ -21,7 +21,7 @@
 | tests-macos-latest-2 | v24.22.1 | 1013 | 0 | 0 | 1013 |
 | tests-ubuntu-latest-2 | v24.22.2 | 1011 | 0 | 2 | 1013 |
 
-跳过不计通过。每项 skip 的真实名称、原始 reason/file/line 保留在[机器回执](../evidence/fork-acceptance-2026-11-05/verification.json)中；未把布尔 reason 改写成推测原因。
+跳过不计通过。每项 skip 的真实名称、原始 reason/file/line 保留在[机器回执](https://github.com/Acfufu/lazyzcode/blob/main/docs/evidence/fork-acceptance-2026-11-05/verification.json)中；未把布尔 reason 改写成推测原因。
 
 四个安装消费方（三平台 Node 24、Ubuntu Node 24.0.0）实际核对同一未发布 tgz：SHA256 `f8a041d13588df8bb9f563a399ee66670c95f82b79cec43d44db4a9f02d16918`。SHA512 SRI、run ID、attempt、checkout SHA/tree 均一致，每方安装 76 个文件并核对 25 个部署载荷文件；所有消费方 `PASS`。
 

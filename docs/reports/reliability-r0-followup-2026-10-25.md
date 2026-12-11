@@ -18,7 +18,7 @@
 
 这解释并修复了一个与首轮故障完全匹配的确定路径；首轮未记录逐信号时间线，不能宣称重建了那次运行的全部内核状态。修正不扩大 processTree 的同组边界，不关闭 F1。
 
-入口：[原生红绿探针](../../scripts/probes/r0-macos-zombie.mjs)、[重复运行时间线](../../scripts/probes/r0-signal-repro.mjs)、[回归检查](../../test/headless-review-lifecycle.contract.test.js)。Apple XNU 的进程组筛选排除僵尸，POSIX killpg 路径在无可处理成员时可返回 EPERM，与本机结果相符；这是源码解释，不代替实测。[XNU 信号实现](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_sig.c)。
+入口：[原生红绿探针](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-macos-zombie.mjs)、[重复运行时间线](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-signal-repro.mjs)、[回归检查](https://github.com/Acfufu/lazyzcode/blob/main/test/headless-review-lifecycle.contract.test.js)。Apple XNU 的进程组筛选排除僵尸，POSIX killpg 路径在无可处理成员时可返回 EPERM，与本机结果相符；这是源码解释，不代替实测。[XNU 信号实现](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_sig.c)。
 
 ## 2. 平台机制验证
 
@@ -32,17 +32,17 @@
 | macOS audit token 信号 | UID 501，自有子进程传出 token；版本不匹配返回 ESRCH 且子进程仍活着；匹配 token 的信号返回 0，wait 确认 SIGKILL | 证明身份不匹配拒绝，并未强制真实 PID 回绕。信号目标身份与发现／持久归属是不同问题；只有此原语仍不能发现所有 detached 后代 |
 | macOS Endpoint Security | 普通用户调用 `es_new_client` 返回 NOT_PRIVILEGED；27.0 descendants client 返回 NOT_ENTITLED | 27.0 descendants API 无 root／TCC 要求，但仍需 Apple 授予 entitlement。获授权后的事件完整性、helper 死亡、重启枚举及恢复尚未验证 |
 
-Linux 启动顺序为先建唯一 cgroup、落盘意图，再让 shell 先写 `cgroup.procs`、等待 GO 后 exec。关闭控制管道时门退出。内核归属随后跨 fork／exec／setsid 保持。控制器退出不删除组，恢复端再次读取身份并写专用 `cgroup.kill`，等待 populated 0 后删除空组。生产还需要 boot／mount 身份、互斥恢复与 fence；探针的 inode 核对不冒充 P08 的完整身份协议。[Linux 探针](../../scripts/probes/r0-linux-cgroup.mjs)、[内核 cgroup v2 文档](https://docs.kernel.org/admin-guide/cgroup-v2.html)。
+Linux 启动顺序为先建唯一 cgroup、落盘意图，再让 shell 先写 `cgroup.procs`、等待 GO 后 exec。关闭控制管道时门退出。内核归属随后跨 fork／exec／setsid 保持。控制器退出不删除组，恢复端再次读取身份并写专用 `cgroup.kill`，等待 populated 0 后删除空组。生产还需要 boot／mount 身份、互斥恢复与 fence；探针的 inode 核对不冒充 P08 的完整身份协议。[Linux 探针](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-linux-cgroup.mjs)、[内核 cgroup v2 文档](https://docs.kernel.org/admin-guide/cgroup-v2.html)。
 
-Windows 使用 `PROC_THREAD_ATTRIBUTE_JOB_LIST`＋`EXTENDED_STARTUPINFO_PRESENT` 在 `CreateProcessW` 内完成归属，设置 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`，不启用 BREAKAWAY，job 句柄不可继承。创建时另加挂起标志，只为证明放行前已在 Job。**不能采用“挂起创建→另调 AssignProcessToJobObject”作为完整方案**，两调用间控制器死亡会留下未归属进程。原型通过 PowerShell Add-Type 调 Win32 API；未更改执行策略，也不建议将动态编译作为产品运行依赖。[Win32 原型](../../scripts/probes/r0-windows-job.cs)、[检查入口](../../scripts/probes/r0-windows-job.cjs)、[Microsoft 原子归属说明](https://devblogs.microsoft.com/oldnewthing/20230209-00/?p=107812)、[Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)。
+Windows 使用 `PROC_THREAD_ATTRIBUTE_JOB_LIST`＋`EXTENDED_STARTUPINFO_PRESENT` 在 `CreateProcessW` 内完成归属，设置 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`，不启用 BREAKAWAY，job 句柄不可继承。创建时另加挂起标志，只为证明放行前已在 Job。**不能采用“挂起创建→另调 AssignProcessToJobObject”作为完整方案**，两调用间控制器死亡会留下未归属进程。原型通过 PowerShell Add-Type 调 Win32 API；未更改执行策略，也不建议将动态编译作为产品运行依赖。[Win32 原型](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-windows-job.cs)、[检查入口](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-windows-job.cjs)、[Microsoft 原子归属说明](https://devblogs.microsoft.com/oldnewthing/20230209-00/?p=107812)、[Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)。
 
-macOS SDK 明确 NOTE_TRACK／NOTE_CHILD 自 10.5 起不再支持；不能照搬 BSD kqueue 的自动递归跟踪。27.0 descendants ES client 是本次发现的候选，当前官网仍带 beta 提示，应以受支持的 SDK／系统与实测冻结边界。它提供事件范围，不等同“helper 一死内核自动杀整树”；尚未证明失联后的完整恢复。[能力探针](../../scripts/probes/r0-macos-es.c)、[Apple API](https://developer.apple.com/documentation/endpointsecurity/es_new_descendants_client(_:_:))、[entitlement 申请要求](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.endpoint-security.client)。
+macOS SDK 明确 NOTE_TRACK／NOTE_CHILD 自 10.5 起不再支持；不能照搬 BSD kqueue 的自动递归跟踪。27.0 descendants ES client 是本次发现的候选，当前官网仍带 beta 提示，应以受支持的 SDK／系统与实测冻结边界。它提供事件范围，不等同“helper 一死内核自动杀整树”；尚未证明失联后的完整恢复。[能力探针](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-macos-es.c)、[Apple API](https://developer.apple.com/documentation/endpointsecurity/es_new_descendants_client(_:_:))、[entitlement 申请要求](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.endpoint-security.client)。
 
 ## 3. Windows 超时：已缩小范围，尚未关闭
 
 首轮历史记录是默认文件并行在 150 秒总时限退出，强杀持锁者检查耗时约 69.6 秒；没有当时的进程启动／信号返回时间线，不能从测试名推断内核 kill 卡住。
 
-本轮新增仅限测试的 preload：每个 PID 分别记录启动、单调时钟／墙钟、心跳、SQLite BEGIN／ROLLBACK、signal 调用及子进程 exit／close；外层 runner 实时落盘，180 秒 watchdog 有界终止自有测试树。[插桩](../../scripts/probes/r0-windows-trace.cjs)、[测试 runner](../../scripts/probes/r0-windows-tests.cjs)。
+本轮新增仅限测试的 preload：每个 PID 分别记录启动、单调时钟／墙钟、心跳、SQLite BEGIN／ROLLBACK、signal 调用及子进程 exit／close；外层 runner 实时落盘，180 秒 watchdog 有界终止自有测试树。[插桩](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-windows-trace.cjs)、[测试 runner](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-windows-tests.cjs)。
 
 - 第一次带插桩并行运行约 19.7 秒结束，58 pass／2 fail／1 skip；两个失败是传输包遗漏 harvest／backup-replay 脚本，补齐后重测。该轮不算产品回归通过。
 - 完整载荷并行运行 **60 pass／0 fail／1 既有 POSIX skip，43.6 秒**。持锁者 `kill` 调用约 0.475 ms，随后 exit 在约 80 ms 内到达；进程等待与锁操作没有重现历史 69 秒延迟。

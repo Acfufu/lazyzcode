@@ -27,12 +27,12 @@ SQLite 不改变 OS 沙盒边界，不等于供应商余额，也不能把逐段
 
 当前 lzy 自有状态采用带版本、形状校验或校验和的 JSON，配合临时文件原子替换与目录锁；有单文件保护，没有跨 queue/dispatch/ledger 的统一事务。
 
-- [queue](../core/queue.js)：派发先落 dispatch 占用，再写 queue 的 running；结算涉及多次消费追加与状态写入。`appendLedgerEntry` 目前扫描去重并整本重写，恢复确认依赖 ledger seq。
-- [review](../core/review.js)：独立评审直接读写工作区预算账，必须纳入存储适配。
-- [cost](../core/cost.js)、[补账脚本](../scripts/harvest-sandbox-usage.mjs)：全局观测与补账身份、完整性需要先修。
-- [trigger](../plugin/hooks/trigger.js)：钩子直接读 queue.json 解析交付批准，不能在 DB 切换后继续信任可能过期的 JSON 投影。
-- [loop](../core/loop.js)、[runtime](../core/runtime.js)：仍存在 JSON 生命周期与租约协调，局部 DB 不覆盖这些跨存储转换。
-- [既有 migrate](../core/migrate.js)：承担特定版本的目标迁移，不视为现成的通用 DB 迁移框架。
+- [queue](https://github.com/Acfufu/lazyzcode/blob/main/core/queue.js)：派发先落 dispatch 占用，再写 queue 的 running；结算涉及多次消费追加与状态写入。`appendLedgerEntry` 目前扫描去重并整本重写，恢复确认依赖 ledger seq。
+- [review](https://github.com/Acfufu/lazyzcode/blob/main/core/review.js)：独立评审直接读写工作区预算账，必须纳入存储适配。
+- [cost](https://github.com/Acfufu/lazyzcode/blob/main/core/cost.js)、[补账脚本](https://github.com/Acfufu/lazyzcode/blob/main/scripts/harvest-sandbox-usage.mjs)：全局观测与补账身份、完整性需要先修。
+- [trigger](https://github.com/Acfufu/lazyzcode/blob/main/plugin/hooks/trigger.js)：钩子直接读 queue.json 解析交付批准，不能在 DB 切换后继续信任可能过期的 JSON 投影。
+- [loop](https://github.com/Acfufu/lazyzcode/blob/main/core/loop.js)、[runtime](https://github.com/Acfufu/lazyzcode/blob/main/core/runtime.js)：仍存在 JSON 生命周期与租约协调，局部 DB 不覆盖这些跨存储转换。
+- [既有 migrate](https://github.com/Acfufu/lazyzcode/blob/main/core/migrate.js)：承担特定版本的目标迁移，不视为现成的通用 DB 迁移框架。
 
 缺陷依据为本地评估报告 `artifacts/sandbox-budget-evaluation-2026-10-11/report.md`（本地 artifacts 不入 git，路径仅本机可解析），F1–F5 来自历史探针。核心反例在 P0 表中保留。实施时重新复现，不能把历史报告当作当前源码已验证结果。此前独立评审沙盒 A/B 改动不属于本计划，保留其工作集与证据。
 
@@ -120,7 +120,7 @@ review 的预算追加与汇总调用接到同一存储层；全局观测追加�
 - 导出与备份恢复；若提供反向迁移则验证切换后新增账完整保留。
 - 支持平台及最低 Node 版本的真实 CLI/钩子读写；平台限制和未运行检查明确记录。
 
-基线可参考 [budget ledger](../test/budget-ledger.contract.test.js)、[dispatch recovery](../test/dispatch-recovery.contract.test.js)、[queue metering](../test/queue-metering.contract.test.js)、[review runtime](../test/review-runtime.contract.test.js)；原有直接写 JSON 的夹具按后端重建，不通过删除旧行为断言获得通过。
+基线可参考 [budget ledger](https://github.com/Acfufu/lazyzcode/blob/main/test/budget-ledger.contract.test.js)、[dispatch recovery](https://github.com/Acfufu/lazyzcode/blob/main/test/dispatch-recovery.contract.test.js)、[queue metering](https://github.com/Acfufu/lazyzcode/blob/main/test/queue-metering.contract.test.js)、[review runtime](https://github.com/Acfufu/lazyzcode/blob/main/test/review-runtime.contract.test.js)；原有直接写 JSON 的夹具按后端重建，不通过删除旧行为断言获得通过。
 
 记录源码状态、精确命令、检查结果与故障日志；针对受影响范围跑检查，再跑适用全量测试。独立架构终审核验最终 diff 和证据，修复实质阻塞后交接；实现变化时刷新受影响证据。
 

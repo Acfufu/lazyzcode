@@ -12,7 +12,7 @@
 
 ---
 
-## §1 现役账（14 件）
+## §1 现役账（16 件）
 
 ### A 线 · 0.5.0 评估重评五项（决策 #42 / ADR-0034 钉死；输入清单底稿 = `docs/spikes/v040-m5-report.md` §8）
 
@@ -50,9 +50,16 @@
 | D2 | settleDispatch 交付墙钟 provenance 派生对非字符串入参退化为 `[object Object]`（fix-061-batch 评审 a1.r1 F-1，P3 非阻塞） | **已消费：随 0.6.2 发布（2026-10-28）**——对象／数组保形，字符串／null 兼容，不支持形状拒绝并回滚；回归测试随版，证据见[执行记录](reports/reliability-patch-2026-10-25.md) | 已关账 |
 | D3 | harvest 收尾日志硬编码 homedir，LZY_SANDBOX_USAGE_DIR 覆盖时误报目的地（fix-061-batch 评审 a1.r2 F-1，P3 非阻塞） | **已消费：随 0.6.2 发布（2026-10-28）**——复用实际目录解析＋Windows 路径分隔符；回归测试随版，证据见[执行记录](reports/reliability-patch-2026-10-25.md) | 已关账 |
 
+### E 线 · 文档站面（2026-12-12 页面重绘的技术债清点；底稿 = 本地对比页 `artifacts/pages-redraw/index.html`，gitignored）
+
+| # | 项 | 性质 |
+|---|---|---|
+| E1 | `docs/reports/` 下 4 张**预制静态 html**（`index.html` + pm / dev / full）不经任何布局、由 builder 整份复制，故留在自己的旧样式里：实测 CSS 规则 **75 条**（record 壳页 163）、`lang=zh-CN`、无主题开关、无 record 带，axe 违规浅色 **39 节点** color-contrast / 深色 **3 节点**——这是 record 换装后站内**唯一残留**的对比度违规面。**处置=不收编**：`docs/reports/review-against-reversed.md:7` 逐字把这四份列为「被复核对象」，`.lazyzcode/verify/` 下 62 份验收回执按路径引用 `lazyzcode-report-pm.html`——换外壳等于改动已归档的证据产物 | 定性已拍板，修法押后（触发 = 报告重生成时用同源 CSS 出稿，而非改历史文件） |
+| E2 | `docs/guide/en|zh.md` 两处 **`empty-table-header`**（窄屏 420×900 复测两主题各 1 条 × 2 节点）：表头首列 `<th>` 为空串，是内容侧 markdown 写法，非布局缺陷；record/首页两批页面均无此规则命中 | **已关账（2026-12-12 r6）**——补表头文案（`en.md:8` `| Section | Jump to |`、`zh.md:7` `| 章节 | 直达 |`），改动 2 文件 × 1 行；复测 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）与 **0/1**（developers）；前置读数 `empty-table-header:2` 见 `narrow-2026-12-12-r4.txt`，后置 `guide-th-2026-12-12-r6.txt` |
+
 ---
 
-## §2 休眠账（8 件，带触发器站岗，未触发不动）
+## §2 休眠账（10 件，带触发器站岗，未触发不动）
 
 | # | 项 | 触发器 | 源指针 |
 |---|---|---|---|
@@ -64,10 +71,22 @@
 | S6 | §⑯：水位警戒线按订阅档位智能调 | 引擎某代本地暴露订阅档位/配额（升「池位百分比」口径） | artifacts/gap-roadmap §⑯ |
 | S7 | 非 git 降级形态④（全 `--surface` 外部面 + LIGHT-only + 无 attestation） | 先拍板前置问题「非 git 宿主的 finish 是否该存在」（与 LOOP_COMPLETE 机器证明语义冲突）；现行 = 入口硬拒（`core/loop.js:387-393`，ADR-0019） | artifacts/gap-roadmap §⑫-二 修法候选④ |
 | S8 | §⑩ 机制面④：status 同目录并行工作树提示（受匿名立场约束只能到工作树级） | 文本面缓解（①②③ 已落）之后仍频发误判 | artifacts/gap-roadmap §⑩ 收口记录 |
+| S9 | 内容侧逃逸相对链接已改为 GitHub blob **绝对 URL**（本仓 `…/blob/main/<仓库路径>`）：改写工具报 **92 条 / 10 个 md**（本次新铸）；按 blob URL 全量口径实测 **114 次出现 / 84 个 (ref,path) 组合 / 107 条钉 main**（含此前就存在的 blob 引用）。站点内不再产生 404，但阅读这些链接**需要网络**，且钉在 `main` 而非 tag——被引文件后续改名/移动会让老报告里的指针漂走（`plan-v061-reliability-patch.md` 35 条、`plan-lzy-sqlite-state.md` 12 条为大户）。**漂移面已有绊线**：`scripts/docs-preview/check-blob-links.mjs` 离线核每个 blob URL 的仓库路径是否存在（当前 `missing: 0 / skipped: 0`），接进 `npm run check` | 需要离线可读面。**钉 tag 的实测代价**（`tools/tag-anchor-cost.mjs`，与绊线同口径提取、`git cat-file` 逐条核）：钉 `v0.6.2` 断 **13/107**（全是 `docs/evidence/**` 的验收回执，产生于该 tag 之后）、`v0.6.0` 断 **27**、`v0.5.0` 断 **35**、`v0.3.0` 断 **62**——越新的记录被引用的证据文件越多，钉越旧代价越大。〔**自我纠错 2026-12-12**：本行曾记「`v0.6.2` 断 1 条、`v0.6.0` 断 15 条、`v0.5.0` 断 23 条」，那组数出自一次性脚本、以现口径复算不可复现（任何分母变体都给不出 1/15/23），作废；上表为可复现读数〕 | 2026-12-12 修账；工具 `artifacts/pages-redraw/tools/fix-escaping-links.mjs`（默认 dry-run，跳过 scheme/锚点/死目标）、`tools/tag-anchor-cost.mjs` |
+| S10 | `scripts/docs-preview/build.mjs` 是 **Jekyll 仿真器不是实现**：`defaults:` 解析只覆盖本仓用到的子集（`scope.path` 前缀 + 标量值；不支持 `type:` 作用域、嵌套值、`collections`），`kramdown`/`rouge` 用 `marked` 代替。真 Jekyll 门在 CI（`ci.yml:136-155`，ruby 3.3.4 + github-pages 233），本机系统 ruby 2.6.10 跑不了 | 本地 builder 与线上产物出现可观测差异（如新增Liquid 构造、`defaults` 写法超出子集） | 2026-12-12 对账（builder 改为真读 `exclude:` / `defaults:` 后口径一致：built 116 / html 120） |
 
 ---
 
 ## §3 已关账档案（防再议，只增不删）
+
+### 2026-12-12 文档站对账关账（页面重绘顺手修的五件，均已复测）
+
+| 项 | 关账读数 |
+|---|---|
+| 本地 builder 不读 `_config.yml` 的 `exclude:` → 建 139 张而生产只建 116 张，绝对数与生产不同口径 | `build.mjs` 现解析 `exclude:`；重建 **built 116 pages / 120 html**（116 布局产物 + 4 静态报告 html）= 生产口径。副作用（诚实记账）：此前多建的 23 张把 6 条「指向被排除目录」的真断链遮住了，收窄后才暴露，已并入下条一起修 |
+| `rewriteMdLinks` 把绝对 URL 当相对链接拼 baseurl，产 12 条 `/lazyzcode/…/https:/github.com/…` 畸形 href（源 md 里单斜杠 `https:/` 计数为 0，纯本地缺陷） | 加 scheme 负向前瞻；重建产物中该 12 条**归零**，`dist-inventory` 的字面 Liquid 泄漏 **0 张** |
+| 本地标题口径与线上不同（线上 `jekyll-titles-from-headings` 用首个 H1，本地塞文件名） | builder 补 `firstHeading()`（跳过围栏、剥锚点后缀/链接/强调）；`<title>` **无重复**、116 张全部取 H1 |
+| 内容侧 92 条逃逸相对链接（77 条指 `docs/` 外仓库路径 + 9 条指仓库根文件 + 6 条指被排除目录）——线上同样是 404，是既存内容债而非重绘回归 | 改写 10 个 md 为 blob 绝对 URL；归一化逐字节比对证明**只有链接 target 变、正文未动**；抽 10 条生成的 blob URL 实测全 **200**；`scripts/docs-preview` 的 `npm run check` 首次 **exit 0**（`pages 120 / local links 1152 / broken 0`、`en 22/22`、`zh 22/22`）——此前长期红在 98。该 check 现为三条腿：`check-links` + `check-anchors` + 新增 `check-blob-links`（见 §2 S9） |
+| E2 内容侧 `empty-table-header`：`docs/guide/en|zh.md` 目录表首列 `<th>` 为空串，明暗两主题各命中 2 节点（`narrow-2026-12-12-r4.txt`）——record 壳页与首页无此命中，纯 markdown 写法 | 补表头文案（`en.md:8`、`zh.md:7` 各 1 行）；重建后 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）/ **0/1**（developers），证据 `guide-th-2026-12-12-r6.txt` |
 
 ### 2026-10-01 关账三件（grill Q2「三清八留」）
 

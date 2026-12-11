@@ -28,7 +28,7 @@
 | status/doctor JSON | CLI 输出 schemaVersion、command、ok、checks；有真实子进程契约测试 | 可供机器读取；现有测试侧重形状，还应覆盖退出码和 ok 的一致性、消费者忽略新增字段 |
 | loop graph 双图视图 | 输出拓扑层、关键路径、就绪集、阻塞链与证据现行性；无目标有恢复指路 | 可解释当前状态；应补 fresh/stale/unbound 及账本不可判降级的实际场景 |
 
-来源：[CHANGELOG](../CHANGELOG.md)、[ADR-0036](adr/0036-host-orchestration-base.md)、[图契约](../test/graph-order.contract.test.js)、[异议契约](../test/finding-contest.contract.test.js)、[JSON 契约](../test/status-doctor-json.contract.test.js)、[图视图契约](../test/loop-graph.contract.test.js)。
+来源：[CHANGELOG](https://github.com/Acfufu/lazyzcode/blob/main/CHANGELOG.md)、[ADR-0036](adr/0036-host-orchestration-base.md)、[图契约](https://github.com/Acfufu/lazyzcode/blob/main/test/graph-order.contract.test.js)、[异议契约](https://github.com/Acfufu/lazyzcode/blob/main/test/finding-contest.contract.test.js)、[JSON 契约](https://github.com/Acfufu/lazyzcode/blob/main/test/status-doctor-json.contract.test.js)、[图视图契约](https://github.com/Acfufu/lazyzcode/blob/main/test/loop-graph.contract.test.js)。
 
 ## 4. 优先问题
 
@@ -62,7 +62,7 @@
 
 ## 5. 历史评估究竟证明了什么
 
-来源：[0.4.0 配对报告](reviews/v040-policy-evaluation.md)。比较的是 0.3.1 基线与 0.4.0 候选机制包，共 18 对、36 次正式运行。
+来源：[0.4.0 配对报告](https://github.com/Acfufu/lazyzcode/blob/main/docs/reviews/v040-policy-evaluation.md)。比较的是 0.3.1 基线与 0.4.0 候选机制包，共 18 对、36 次正式运行。
 
 | 指标 | 基线 | 候选 | 解释 |
 |---|---:|---:|---|

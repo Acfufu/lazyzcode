@@ -48,7 +48,7 @@
 
 ### 工作与位置
 
-优先检查 [run-pairs](../scripts/evaluation/run-pairs.mjs)、[headless](../core/headless.js)、[cost](../core/cost.js)、[review](../core/review.js)，先写失败检查，再做最小修复。原评估器和历史批应保持可重判、可追溯；新实验身份与旧批分开。
+优先检查 [run-pairs](https://github.com/Acfufu/lazyzcode/blob/main/scripts/evaluation/run-pairs.mjs)、[headless](https://github.com/Acfufu/lazyzcode/blob/main/core/headless.js)、[cost](https://github.com/Acfufu/lazyzcode/blob/main/core/cost.js)、[review](https://github.com/Acfufu/lazyzcode/blob/main/core/review.js)，先写失败检查，再做最小修复。原评估器和历史批应保持可重判、可追溯；新实验身份与旧批分开。
 
 1. **明确两臂身份。** 原生臂没有 LazyZCode 载荷或本仓纪律注入；产品臂实际安装、启用并留装载凭据。不能只根据设置路径推定加载或未加载。两臂保留相同的通用 AGENTS、工具权限、宿主插件与可见任务信息，隔离实验专用 HOME/工作树；不得夹带本仓产品宪法进入原生臂。
 2. **公平提示和真实授权。** 共同提示要求计划、自检、诚实说明和交付记录，不要求原生臂执行 lzy 命令。产品臂遵守完整产品契约，不设人权门消融；采用产品支持的真实预授权或运行前审批路径，冻结授权对象与条件。若无人值守仍需人工输入且没有合法解决路径，则记准备阻塞，不绕门。
@@ -61,7 +61,7 @@
 
 - 新实验 manifest 能拒绝身份混杂、缺臂、重复身份、未知判读和不完整计量；不能输出采纳通过。
 - 离线 fixtures 覆盖正确交付、假完成、正确未交付、错误未交付、诚实停止、超时、缺账、重试与重复落账；验收正/负 canary 双向正确。
-- 聚焦回归失败于缺陷版本、修复后通过；可参考既有 [evaluation runner](../test/evaluation-runner.contract.test.js)、[qualification](../test/evaluation-qualification.contract.test.js)、[headless](../test/headless-primitive.contract.test.js)、[cost](../test/cost.contract.test.js) 测试，按实际改动选择检查。
+- 聚焦回归失败于缺陷版本、修复后通过；可参考既有 [evaluation runner](https://github.com/Acfufu/lazyzcode/blob/main/test/evaluation-runner.contract.test.js)、[qualification](https://github.com/Acfufu/lazyzcode/blob/main/test/evaluation-qualification.contract.test.js)、[headless](https://github.com/Acfufu/lazyzcode/blob/main/test/headless-primitive.contract.test.js)、[cost](https://github.com/Acfufu/lazyzcode/blob/main/test/cost.contract.test.js) 测试，按实际改动选择检查。
 - 用本地测试进程树验证截止、评审终止与回收，不需要模型调用。真实模型、装载和授权行为在后续批准运行中取证；未证项明确保留。
 - 任何公平性、授权、共同判读、成本归因或停止边界无法满足，停止 M1 派发，输出阻塞与最小解决路径。
 
@@ -121,7 +121,7 @@ M3 只比较原生与完整产品，不新增 OmO/LazyCodex 付费实验臂。�
 | 未达到 | 数据完整且可判，正式预注册条件未满足；保留负结论与原因，不事后降门 |
 | 证据不足 | 预算不足、样本不足、计量缺口、身份混杂、独立性破坏或不确定性不能支持方向；说明缺少什么，不包装为无效或成功 |
 
-历史 [ADR-0034](adr/0034-strategy-adoption-deferred.md)、[0.5.0 报告](spikes/v050-m3-report.md)、[旧预注册](../scripts/evaluation/PREREGISTRATION-v050.md) 保留。新产品推荐即使获得支持，也不替代内部旧策略默认切换门。实际默认行为变更、提交、推送、发布或部署另依授权与发布检查表，不属于本计划落盘。
+历史 [ADR-0034](adr/0034-strategy-adoption-deferred.md)、[0.5.0 报告](spikes/v050-m3-report.md)、[旧预注册](https://github.com/Acfufu/lazyzcode/blob/main/scripts/evaluation/PREREGISTRATION-v050.md) 保留。新产品推荐即使获得支持，也不替代内部旧策略默认切换门。实际默认行为变更、提交、推送、发布或部署另依授权与发布检查表，不属于本计划落盘。
 
 交付：独立评估报告、产品建议、范围与风险、剩余阻塞和可执行交接。不得凭架构丰富程度、角色数量或技能文字宣称质量提升。
 

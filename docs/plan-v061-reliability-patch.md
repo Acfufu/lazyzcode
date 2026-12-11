@@ -25,12 +25,12 @@
 
 | 编号 | 优先级与证据 | 代码入口 | 需要得到的结果 |
 | --- | --- | --- | --- |
-| F1 | P1：普通 headless 超时后，后代仍写出延迟标记；同夹具启用现有 POSIX 进程组回收后标记不再出现 | [headless](../core/headless.js) `spawnHeadless/defaultRun`；[drive](../core/drive.js) `runDrive/runDriveWorkers` | 整次运行终止后，所有归属该运行的托管进程停止；具名报告未确认的残留 |
-| F2 | P2：四个并发进程追加同一事件，四次均返回成功，产生 4 行／4 积分；串行四次仅 1 行 | [cost](../core/cost.js) `appendSandboxUsage`；[harvest](../scripts/harvest-sandbox-usage.mjs) 差量计划与 apply | 同一事件并发只入账一次，来源快照差量计算与追加保持一致 |
-| F3 | P2：两个项目使用同一 runId，spool 两次均报告成功，最终仅剩第二项目的 1 份回执 | [cost](../core/cost.js) `spoolPendingAppend/readSandboxUsageWithDiag` | 项目与事件身份不同的失败回执互不覆盖，缺口数量如实可见 |
-| D2 | P3：交付墙钟对对象 provenance 使用模板串，退化为 `[object Object]`；当前调用面为字符串，尚非活体故障 | [statedb](../core/statedb.js) `settleDispatch`；[债账 D2](debts.md) | 交付派生保留结构化来源，字符串既有语义兼容 |
-| D3 | P3：harvest 写入遵循 `LZY_SANDBOX_USAGE_DIR`，收尾日志却显示固定 homedir | [harvest](../scripts/harvest-sandbox-usage.mjs)；[债账 D3](debts.md) | 日志与实际写入使用同一目的地解析 |
-| DOC | 发布描述漂移：独立评审 OS 沙盒已随 0.6.0 发布，README／guide 仍称开发中、未发布 | [英文 README](../README.md)、[中文 README](../README.zh-CN.md)、[英文指南](guide/en.md)、[中文指南](guide/zh.md)、[ADR-0038](adr/0038-review-os-sandbox.md) | 同步双语发布状态和能力边界，处理标题锚点兼容 |
+| F1 | P1：普通 headless 超时后，后代仍写出延迟标记；同夹具启用现有 POSIX 进程组回收后标记不再出现 | [headless](https://github.com/Acfufu/lazyzcode/blob/main/core/headless.js) `spawnHeadless/defaultRun`；[drive](https://github.com/Acfufu/lazyzcode/blob/main/core/drive.js) `runDrive/runDriveWorkers` | 整次运行终止后，所有归属该运行的托管进程停止；具名报告未确认的残留 |
+| F2 | P2：四个并发进程追加同一事件，四次均返回成功，产生 4 行／4 积分；串行四次仅 1 行 | [cost](https://github.com/Acfufu/lazyzcode/blob/main/core/cost.js) `appendSandboxUsage`；[harvest](https://github.com/Acfufu/lazyzcode/blob/main/scripts/harvest-sandbox-usage.mjs) 差量计划与 apply | 同一事件并发只入账一次，来源快照差量计算与追加保持一致 |
+| F3 | P2：两个项目使用同一 runId，spool 两次均报告成功，最终仅剩第二项目的 1 份回执 | [cost](https://github.com/Acfufu/lazyzcode/blob/main/core/cost.js) `spoolPendingAppend/readSandboxUsageWithDiag` | 项目与事件身份不同的失败回执互不覆盖，缺口数量如实可见 |
+| D2 | P3：交付墙钟对对象 provenance 使用模板串，退化为 `[object Object]`；当前调用面为字符串，尚非活体故障 | [statedb](https://github.com/Acfufu/lazyzcode/blob/main/core/statedb.js) `settleDispatch`；[债账 D2](debts.md) | 交付派生保留结构化来源，字符串既有语义兼容 |
+| D3 | P3：harvest 写入遵循 `LZY_SANDBOX_USAGE_DIR`，收尾日志却显示固定 homedir | [harvest](https://github.com/Acfufu/lazyzcode/blob/main/scripts/harvest-sandbox-usage.mjs)；[债账 D3](debts.md) | 日志与实际写入使用同一目的地解析 |
+| DOC | 发布描述漂移：独立评审 OS 沙盒已随 0.6.0 发布，README／guide 仍称开发中、未发布 | [英文 README](https://github.com/Acfufu/lazyzcode/blob/main/README.md)、[中文 README](https://github.com/Acfufu/lazyzcode/blob/main/README.zh-CN.md)、[英文指南](guide/en.md)、[中文指南](guide/zh.md)、[ADR-0038](adr/0038-review-os-sandbox.md) | 同步双语发布状态和能力边界，处理标题锚点兼容 |
 
 F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发／预算事务损坏。F1 的现有 `processTree:true` 会在每段引擎正常退出时杀进程组，且在 Windows 被拒绝，不能只在两个 drive 调用点打开该开关。
 
@@ -59,7 +59,7 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 - 记录须跨控制器崩溃存活，并避免被普通 `loop reset`、临时文件清扫或过期租约回收误删。租约释放／过期不代表子进程已清理；启动门必须独立检查待清理状态。
 - 回收依据使用平台可核验的进程身份／归属句柄；PID、进程名或命令字符串不足以授权杀进程。身份不确定、PID 复用、记录损坏时具名阻塞，不误杀其他运行或用户进程。
 - 接管恢复先互斥认领恢复权，再核验旧控制器是否仍活跃；不得同时清理一个活跃运行。清理完成后才能移除阻塞标记，再按现有契约决定是否发起新任务；恢复本身不重跑已完成段。
-- 恢复要覆盖嵌套评审的进程组及 [review-sandbox](../core/review-sandbox.js) 的临时凭据／代理清理。`sandbox-cleanup.json` 现有文件清理回执不能代替进程死亡证明；敏感临时材料按现行规则删除，普通输出和证据保留。
+- 恢复要覆盖嵌套评审的进程组及 [review-sandbox](https://github.com/Acfufu/lazyzcode/blob/main/core/review-sandbox.js) 的临时凭据／代理清理。`sandbox-cleanup.json` 现有文件清理回执不能代替进程死亡证明；敏感临时材料按现行规则删除，普通输出和证据保留。
 - 三平台分别证明所用机制的归属、跨段存活、正常／异常回收与控制器强杀后恢复行为。POSIX 单进程组不足以自动包含另起会话的后代；若真实宿主路径会脱离管理，必须纳入机制或在启动前拒绝相应能力，不能隐瞒该路径。
 - “可靠”只覆盖冻结并实测的托管进程边界。对恶意逃逸、系统外部服务、已受理远程请求不作额外保证；正常宿主调用链不能靠这些边界声明排除。
 
@@ -99,9 +99,9 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 4. 冻结三平台清理宽限与测试容差，依据能力验证给出可测上限；不得将宽限设为无界。计费停止仍遵循近似限制和在途消费如实记账。
 5. 冻结全局锁协议、锁顺序、事件／spool 身份和损坏读面处理；覆盖 runner 与 harvest 的交错，而非只有 append 单函数。
 
-**文件：** [headless](../core/headless.js)、[runtime](../core/runtime.js)、[drive](../core/drive.js)、[review](../core/review.js)、[review-sandbox](../core/review-sandbox.js)、[cost](../core/cost.js)、[harvest](../scripts/harvest-sandbox-usage.mjs)；红检查进入对应 `test/`。
+**文件：** [headless](https://github.com/Acfufu/lazyzcode/blob/main/core/headless.js)、[runtime](https://github.com/Acfufu/lazyzcode/blob/main/core/runtime.js)、[drive](https://github.com/Acfufu/lazyzcode/blob/main/core/drive.js)、[review](https://github.com/Acfufu/lazyzcode/blob/main/core/review.js)、[review-sandbox](https://github.com/Acfufu/lazyzcode/blob/main/core/review-sandbox.js)、[cost](https://github.com/Acfufu/lazyzcode/blob/main/core/cost.js)、[harvest](https://github.com/Acfufu/lazyzcode/blob/main/scripts/harvest-sandbox-usage.mjs)；红检查进入对应 `test/`。
 
-**出口：** 三平台机制有离线实证；实现接口、恢复协议、失败码及兼容策略可直接编码。难逆且有真实取舍的设计新建 ADR，并同步 [decisions](decisions.md) 与 [AGENTS](../AGENTS.md) 摘要／日期，遵守 AGENTS ≤12 KiB。若现有零依赖、Node ≥24 的边界内无法满足要求，提交具体失败证据与最小替代提案，本阶段不假通过。
+**出口：** 三平台机制有离线实证；实现接口、恢复协议、失败码及兼容策略可直接编码。难逆且有真实取舍的设计新建 ADR，并同步 [decisions](decisions.md) 与 [AGENTS](https://github.com/Acfufu/lazyzcode/blob/main/AGENTS.md) 摘要／日期，遵守 AGENTS ≤12 KiB。若现有零依赖、Node ≥24 的边界内无法满足要求，提交具体失败证据与最小替代提案，本阶段不假通过。
 
 ### R1：实现进程生命周期原语
 
@@ -109,7 +109,7 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 
 **工作：** 增加归属／恢复模块与必要的平台适配；在 headless 中区分“单次独立调用结束即清理”和“归属于 drive、分段结束保留后台”的生命周期。实现启动登记、截止／取消传播、清理与清理后核验。旧独立评审调用不因接口重构失去现有沙盒能力。
 
-**检查位置：** [headless 原语测试](../test/headless-primitive.contract.test.js)、[评审生命周期测试](../test/headless-review-lifecycle.contract.test.js)、[运行时测试](../test/runtime-kernel.contract.test.js)，必要时新增专门的跨平台真实进程测试文件。
+**检查位置：** [headless 原语测试](https://github.com/Acfufu/lazyzcode/blob/main/test/headless-primitive.contract.test.js)、[评审生命周期测试](https://github.com/Acfufu/lazyzcode/blob/main/test/headless-review-lifecycle.contract.test.js)、[运行时测试](https://github.com/Acfufu/lazyzcode/blob/main/test/runtime-kernel.contract.test.js)，必要时新增专门的跨平台真实进程测试文件。
 
 **出口：** 无模型情况下证明跨段存活、最终退出、强杀恢复、管道不挂死和不误杀；清理失败可观测且可重试。不得把 `exit`／`close` 事件收到或 kill 调用成功当成全部后代已停止。
 
@@ -121,11 +121,11 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 
 1. 让 `runDrive` 与 `runDriveWorkers` 共用运行上下文；worker 派发前检查能力、截止、取消及清理状态。工作进程失败后的其他在途进程按既定收束规则处理，不能遗留孤儿。
 2. 将上下文接入通过 CLI 发起的独立评审／复判，覆盖其独立进程组、重试、endpoint 代理及凭据清理；不能只覆盖依赖注入的测试调用。
-3. 在 [queue](../core/queue.js) 的 drive 调用链与 [CLI](../cli/lzy.js) 入口接入恢复前置检查。恢复互斥须覆盖多个并发 CLI；lease reclaim、reset 等恢复操作不能清掉进程残留阻塞而放行派发。
+3. 在 [queue](https://github.com/Acfufu/lazyzcode/blob/main/core/queue.js) 的 drive 调用链与 [CLI](https://github.com/Acfufu/lazyzcode/blob/main/cli/lzy.js) 入口接入恢复前置检查。恢复互斥须覆盖多个并发 CLI；lease reclaim、reset 等恢复操作不能清掉进程残留阻塞而放行派发。
 4. 梳理 `finally` 顺序：先关派发、持久化停止状态、回收核验、记录结果，再完成租约处置；即使租约因崩溃过期，pending 仍阻止新派发。保持队列事务、预算结算与外部交付意图的现有幂等边界。
-5. [status](../core/status.js)／[doctor](../core/doctor.js) 给出运行归属、清理状态、阻塞原因和实际恢复入口。JSON 只作兼容增加，不改既有字段含义；具体命令拼写与字段在 R0 冻结。
+5. [status](https://github.com/Acfufu/lazyzcode/blob/main/core/status.js)／[doctor](https://github.com/Acfufu/lazyzcode/blob/main/core/doctor.js) 给出运行归属、清理状态、阻塞原因和实际恢复入口。JSON 只作兼容增加，不改既有字段含义；具体命令拼写与字段在 R0 冻结。
 
-**检查位置：** [drive 测试](../test/drive.contract.test.js)、[workers 测试](../test/drive-workers.contract.test.js)、[评审运行时测试](../test/review-runtime.contract.test.js)、[OS 沙盒测试](../test/review-os-sandbox.contract.test.js)、[观察面契约](../test/status-doctor-json.contract.test.js)，以及受影响的 queue／CLI 测试。
+**检查位置：** [drive 测试](https://github.com/Acfufu/lazyzcode/blob/main/test/drive.contract.test.js)、[workers 测试](https://github.com/Acfufu/lazyzcode/blob/main/test/drive-workers.contract.test.js)、[评审运行时测试](https://github.com/Acfufu/lazyzcode/blob/main/test/review-runtime.contract.test.js)、[OS 沙盒测试](https://github.com/Acfufu/lazyzcode/blob/main/test/review-os-sandbox.contract.test.js)、[观察面契约](https://github.com/Acfufu/lazyzcode/blob/main/test/status-doctor-json.contract.test.js)，以及受影响的 queue／CLI 测试。
 
 **出口：** 真实 CLI 到假引擎／真实本地子进程的全链路通过；三平台主会话、workers、嵌套评审均有结果。现有授权、独立评审有效性、租约 fencing、预算未知不算零等门未被削弱。
 
@@ -140,7 +140,7 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 3. 修复 spool 身份与原子写入／读取诊断，覆盖旧文件、并发失败和目录非普通目标。
 4. 修复 `settleDispatch` 交付 provenance 派生，保持事件 dedupKey、结算事务与历史读回兼容。D2 只能在测试证明后从债账关闭，不能因计划纳入就销账。
 
-**检查位置：** [cost 测试](../test/cost.contract.test.js)、[statedb 测试](../test/statedb.contract.test.js)、[statedb 读面测试](../test/statedb-readers.contract.test.js)，新增或扩展 harvest CLI 的隔离多进程检查。
+**检查位置：** [cost 测试](https://github.com/Acfufu/lazyzcode/blob/main/test/cost.contract.test.js)、[statedb 测试](https://github.com/Acfufu/lazyzcode/blob/main/test/statedb.contract.test.js)、[statedb 读面测试](https://github.com/Acfufu/lazyzcode/blob/main/test/statedb-readers.contract.test.js)，新增或扩展 harvest CLI 的隔离多进程检查。
 
 **出口：** 下节账本检查全通过；真实全局账本摘要保持不变；没有自动迁移／清理历史消费；D2/D3 各有对应回归检查。
 
@@ -150,7 +150,7 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 
 同步 README、双语指南、必要的 CLI 帮助、CHANGELOG、债账和发布清单：沙盒已发布状态、无人值守能力前置条件、跨段后台生命周期、强杀后的恢复、全局账本缺口诊断。标题改变时更新所有仓内引用，并保留必要旧锚点兼容；中英文保持同一承诺。
 
-核对“墙钟＋积分双硬顶”等相关描述，按现行决策 #32／#34 说明积分近似限制、在途超额及远端停止边界；不把这次进程回收补丁描述为严格消费上限。术语以 [CONTEXT](../CONTEXT.md) 为源，不另造同义口径。
+核对“墙钟＋积分双硬顶”等相关描述，按现行决策 #32／#34 说明积分近似限制、在途超额及远端停止边界；不把这次进程回收补丁描述为严格消费上限。术语以 [CONTEXT](https://github.com/Acfufu/lazyzcode/blob/main/CONTEXT.md) 为源，不另造同义口径。
 
 **出口：** 链接与锚点检查通过；决策、ADR 与实现一致；历史报告保持原结论；所有未完成或平台受限项显式保留，不提前写“已发布”。
 
@@ -158,7 +158,7 @@ F2、F3 属于跨项目全局评审观测账本，不是 SQLite 队列／派发�
 
 **依赖：** R1–R4 完成。
 
-冻结候选源码和打包内容，运行聚焦真实进程／文件系统检查与完整回归。当前 [CI](../.github/workflows/ci.yml) 只有 Linux／Windows 主测试矩阵；补上持续覆盖 macOS 的安排，记录每个平台实际 OS、Node、架构与执行结果。既有 SQLite Node `24.0.0` 地板腿保留；新增运行时能力也须核对地板兼容，不能无意抬高 engines。
+冻结候选源码和打包内容，运行聚焦真实进程／文件系统检查与完整回归。当前 [CI](https://github.com/Acfufu/lazyzcode/blob/main/.github/workflows/ci.yml) 只有 Linux／Windows 主测试矩阵；补上持续覆盖 macOS 的安排，记录每个平台实际 OS、Node、架构与执行结果。既有 SQLite Node `24.0.0` 地板腿保留；新增运行时能力也须核对地板兼容，不能无意抬高 engines。
 
 平台检查可由现有授权内的本地环境或 CI 完成；没有对应环境时登记“未验证”，不通过伪造 `process.platform`、关键检查 skip 或只测静态分支代替。远端 CI 所需提交／推送不由本文授权。
 

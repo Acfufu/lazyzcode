@@ -32,7 +32,7 @@ node /Applications/ZCode.app/Contents/Resources/glm/zcode.cjs --version
 | 模型选择 | OmO Senpi 有代理/类别模型解析和 fallback；LazyCodex 有角色配置 | ZCode 有模型目录与代理模型选项，但目录存在不等于完整类别路由 | 模型运行时、限流、fallback 归宿主；先固定对照主模型，不以新增路由扩大本轮范围 |
 | 产品收益测量 | 上游能力清单只能证明存在 | 旧评估器测版本间的 lzy 流程，不能回答原生 ZCode vs 完整插件的价值 | 已确认 P0：修共同交付判定、环境/授权公平性、插件真实装载、全链路成本与终止边界 |
 
-本仓证据入口：[zw](../plugin/skills/zw/SKILL.md)、[执行](../plugin/skills/zw/recipes/execute.md)、[完成](../plugin/skills/zw/recipes/finish.md)、[图](../core/graph.js)、[钩子](../plugin/hooks/hooks.json)、[宿主编排边界](adr/0036-host-orchestration-base.md)、[文书协议](adr/0035-document-protocol.md)。按阶段加载、独立评审、图、comment checker、MCP 故障提示均已存在，不应重复建设。
+本仓证据入口：[zw](https://github.com/Acfufu/lazyzcode/blob/main/plugin/skills/zw/SKILL.md)、[执行](https://github.com/Acfufu/lazyzcode/blob/main/plugin/skills/zw/recipes/execute.md)、[完成](https://github.com/Acfufu/lazyzcode/blob/main/plugin/skills/zw/recipes/finish.md)、[图](https://github.com/Acfufu/lazyzcode/blob/main/core/graph.js)、[钩子](https://github.com/Acfufu/lazyzcode/blob/main/plugin/hooks/hooks.json)、[宿主编排边界](adr/0036-host-orchestration-base.md)、[文书协议](adr/0035-document-protocol.md)。按阶段加载、独立评审、图、comment checker、MCP 故障提示均已存在，不应重复建设。
 
 ## ZCode 当前底座的额外约束
 
@@ -44,7 +44,7 @@ node /Applications/ZCode.app/Contents/Resources/glm/zcode.cjs --version
 
 ## 评估器的已确认问题与待验证项
 
-源码入口：[run-pairs](../scripts/evaluation/run-pairs.mjs)、[headless](../core/headless.js)、[成本](../core/cost.js)、[独立评审](../core/review.js)。
+源码入口：[run-pairs](https://github.com/Acfufu/lazyzcode/blob/main/scripts/evaluation/run-pairs.mjs)、[headless](https://github.com/Acfufu/lazyzcode/blob/main/core/headless.js)、[成本](https://github.com/Acfufu/lazyzcode/blob/main/core/cost.js)、[独立评审](https://github.com/Acfufu/lazyzcode/blob/main/core/review.js)。
 
 - 两臂提示均显式要求 lzy 注册、计划、证据和完成；这不是原生宿主对照。
 - 现有路径使用人权门消融，不能直接称作完整产品评估；新对照须使用真实且等价的授权条件。

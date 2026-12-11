@@ -20,12 +20,21 @@ exclude:
   - templates
 
 defaults:
-  # 兜底：其余 md（adr/spikes/diagnostics/research 等内部工程记录）走 bare 布局，
+  # 兜底：其余 md（adr/spikes/diagnostics/research 等内部工程记录）走 record 布局，
   # 带 noindex 头——链接不断（guide 引用它们），但不进索引稀释精修页。
+  # bare.html 仍在：无装版原样壳，作为 record 的回退锚点。
+  # lang=zh：按 exclude 收窄后生产建 116 张 md、其中 record 页 111 张；逐文件测 CJK 占比
+  # （去空白后 [\u3400-\u9FFF\u3000-\u303F\uFF00-\uFFEF] 计数），110/111 ≥12%、中位 46.5%，
+  # 唯一低于的是 adr/0018（5.9%）→ 兜底 zh + 该页一条 en 覆盖，零漏网。
   - scope:
       path: ""
     values:
-      layout: bare
+      layout: record
+      lang: zh
+  - scope:
+      path: "adr/0018-ups-exact-hash-human-gate.md"
+    values:
+      lang: en
   - scope:
       path: "guide/en.md"
     values:

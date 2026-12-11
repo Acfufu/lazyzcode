@@ -5,7 +5,7 @@
 The complete guide to the discipline layer for ZCode: plan → execute →
 take evidence → never stop half-done.
 
-| | |
+| Section | Jump to |
 | --- | --- |
 | **Install** | [Installation](#installation) · [Recommended environment](#recommended-environment) |
 | **Getting started** | [Overview](#overview) · [Your first goal loop](#your-first-goal-loop) · [FAQ](#faq) |

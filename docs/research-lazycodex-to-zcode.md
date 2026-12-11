@@ -83,7 +83,7 @@ lazycodex/
 |---|---|---|
 | `.codex-plugin/plugin.json` | `.zcode-plugin/plugin.json` | 字段同源；hooks 用 `hooks/hooks.json` 而非 manifest 字段 |
 | 23 hooks / 7 类事件 | 7 事件（见上） | SubagentStop→主循环处理；post-compact→SessionStart(compact)；Stop 续跑≤3 次→深循环下沉到 CLI 状态机 |
-| `spawn_agent`/`multi_agent_v1|v2` + `~/.codex/agents/*.toml` | 插件 `agents/*.md` + Agent 工具（run_in_background/SendMessage） | 无 fork_context/agent_type 参数；角色 prompt 需自包含，spawn 协议文本全部重写 |
+| `spawn_agent`、`multi_agent_v1` / `multi_agent_v2` + `~/.codex/agents/*.toml` | 插件 `agents/*.md` + Agent 工具（run_in_background/SendMessage） | 无 fork_context/agent_type 参数；角色 prompt 需自包含，spawn 协议文本全部重写 |
 | AGENTS.md 分层记忆（init-deep） | 原样可用 + 内置 memory 互补 | 直接移植 |
 | `.omo/` 状态目录（plans/ulw-loop/evidence） | 保留（建议改名 `.lazyzcode/` 或沿用 `.omo/` 以兼容习惯） | CLI 状态机照搬思路 |
 | `omo` CLI（goal 状态机、doctor） | 自带 `lazyzcode`（或 `lzy`）CLI，Node/TS 实现 | 状态机放 CLI 层绕开 Stop 3 次限制 |

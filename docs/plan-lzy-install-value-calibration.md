@@ -2,7 +2,7 @@
 
 日期：2026-10-05。协议版本：1。状态：**用户已确认目标、约束与分工；交接准备阶段，尚未运行校准。**
 
-本文回答的问题是：对于使用 ZCode 修复真实项目 bug 的开发者，安装 lzy 相比一份简短工作约定，是否值得？协议单源为本文；配套文件为 [ZCode 交接入口](handoffs/zcode-install-value-calibration.md) 与 [记录模板](templates/install-value-calibration-records.md)。
+本文回答的问题是：对于使用 ZCode 修复真实项目 bug 的开发者，安装 lzy 相比一份简短工作约定，是否值得？协议单源为本文；配套文件为 [ZCode 交接入口](https://github.com/Acfufu/lazyzcode/blob/main/docs/handoffs/zcode-install-value-calibration.md) 与 [记录模板](https://github.com/Acfufu/lazyzcode/blob/main/docs/templates/install-value-calibration-records.md)。
 
 本协议独立于版本发布、策略采纳与旧消融。它不修改决策 #25、#32、#42–#46，不授权默认策略切换，不覆盖历史失败记录。这里新增的是经用户确认的实验安排；将来若依据正式结果更改产品决策，再同步 ADR、decisions.md 与 AGENTS.md。
 
@@ -30,9 +30,9 @@
 
 ## 2. 证据起点与边界
 
-- [0.4.0 评估](reviews/v040-policy-evaluation.md) 是旧、新两版 lzy 的比较，不是本协议的安装价值比较。原始批次各 18 次，正确交付各 12 次，goal 完成旧 18、新 0；已记录积分 170.83 与 98.43，七次缺失全为超时。不能据此宣称质量提升或完整总成本下降。
+- [0.4.0 评估](https://github.com/Acfufu/lazyzcode/blob/main/docs/reviews/v040-policy-evaluation.md) 是旧、新两版 lzy 的比较，不是本协议的安装价值比较。原始批次各 18 次，正确交付各 12 次，goal 完成旧 18、新 0；已记录积分 170.83 与 98.43，七次缺失全为超时。不能据此宣称质量提升或完整总成本下降。
 - 历史可计量单次中位约 7.6–9.9 分、最高约 19.1 分，仅用于粗设预算。任务、模型与评审方式可能不同，200 分不保证六题完成。
-- [b3 消融](reviews/2026-09-21-v021-ablation-b3-report.md) 提供局部机制信号，每组合一次不足以量化普遍贡献；旧仪器污染不能被新计划掩盖。
+- [b3 消融](https://github.com/Acfufu/lazyzcode/blob/main/docs/reviews/2026-09-21-v021-ablation-b3-report.md) 提供局部机制信号，每组合一次不足以量化普遍贡献；旧仪器污染不能被新计划掩盖。
 - [既有 0.5.0 建议](plan-v050-closure-and-evaluation.md) 的版本对照和本协议回答不同问题。现有 `scripts/evaluation/run-pairs.mjs` 的 `qualityGate` 要求每题多次运行及质量严格改善，**不能用它直接裁决本轮不同任务匹配、每题一次的校准**。
 - 本次编写时仓库 HEAD 为 `9171d240712535d71e4bfc58e585fea031ccc031`，HEAD tree 为 `9d2d46cbe2dca3722324b207220973617c45b572`，包元数据为 0.4.1。工作树已有 cost/doctor/review、相关测试及 0.5.0 建议等未提交内容。它们不是已冻结候选；接手者必须重新盘点、保留并明确取舍，不能把工作树等同发布版。
 

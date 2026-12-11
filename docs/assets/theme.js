@@ -5,18 +5,20 @@
   const KEY = "lzy-theme";
   const mq = window.matchMedia("(prefers-color-scheme: light)");
   const meta = document.querySelector('meta[name="theme-color"]');
-  const META_COLOR = { dark: "#0a0c10", light: "#f6f8fa" };
+  const FALLBACK = { dark: "#070a0f", light: "#f3f6fa" };
 
   const pref = () => {
     try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; }
   };
   const resolve = (p) => (p === "auto" ? (mq.matches ? "light" : "dark") : p);
+  const themeColor = (t) =>
+    getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || FALLBACK[t];
 
   const apply = () => {
     const p = pref();
     const t = resolve(p);
     document.documentElement.dataset.theme = t;
-    if (meta) meta.setAttribute("content", META_COLOR[t]);
+    if (meta) meta.setAttribute("content", themeColor(t));
     document.querySelectorAll(".theme-toggle button").forEach((b) => {
       const on = b.dataset.themeSet === p;
       b.classList.toggle("active", on);

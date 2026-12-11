@@ -44,7 +44,7 @@ Stripe 正文由研究子代理核验官方页面内嵌文章数据，普通文�
 | 执行与恢复 | runtime（`core/runtime.js`）、drive（`core/drive.js`，均仓内源码非站点页）已有 lease、fencing、预算、段循环、交接；workers 分支用兄弟 worktree | 目标项目的启动、依赖、测试数据、应用实例与观测入口怎样成为可重复能力？worktree 本身不是权限沙箱。 |
 | 验证与证据 | qa-executor（`plugin/agents/qa-executor.md`）有真实表面执行和对照协议；attest（`core/attest.js`）与 DAG（`core/dag.js`）已有机器账本 | 是否可从验收项直接执行验证并绑定结果？怎样区分证据存在、新鲜、相关与足以证明四种性质？ |
 | 合并后验证 | `core/drive.js` 的 workers 合并后屏障调用 `step done --evidence` 重锚当前 F 项；该循环本身不执行 F 项验收程序 | 合并结果与工人原验证面不同，自动更新指纹不能替代重跑验证。需作为设计审查/复现实验输入；本轮未据此宣称端到端漏洞已实证。 |
-| 并行效率 | [fast 实验](reviews/2026-fast-exp-report.md) 两题速度比 0.63×/1.12×，模型请求量约翻倍；本代跨 provider 选模路径未打通 | 根据可独立交付边界选择并行，并衡量总成功成本；不能把默认更多工人设为验收目标。 |
+| 并行效率 | [fast 实验](https://github.com/Acfufu/lazyzcode/blob/main/docs/reviews/2026-fast-exp-report.md) 两题速度比 0.63×/1.12×，模型请求量约翻倍；本代跨 provider 选模路径未打通 | 根据可独立交付边界选择并行，并衡量总成功成本；不能把默认更多工人设为验收目标。 |
 | 评审与持续改善 | [消融账本](ablation.md)、findings ledger（`docs/reviews/findings-ledger.jsonl`，仓内非站点页）与专项试验已经存在 | 能否形成维护者可重复运行的代表性任务集，使模型、技能、门禁变化都能比较实际表现？ |
 | 交付 | CI 工作流（`.github/workflows/ci.yml`，仓内非站点页）有测试矩阵与 CLI 冒烟；[发布清单](release-checklist.md) 有维护者发布流程 | 目标完成、可审查、合并、发布和部署的责任如何分开？产品可编排现有工具到哪一层？ |
 

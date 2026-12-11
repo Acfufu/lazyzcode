@@ -12,11 +12,11 @@
 | Linux | 隔离特权容器挂载自己的 cgroup namespace，仅委派专用子树；Node **24.0.0**、UID 1000 执行恢复探针 | 活跃控制器、错误 boot／mount／group／base／路径／fence、损坏记录共 8 类均拒绝且心跳继续；控制器强杀后，两真实恢复进程仅一方回收，另一方读到 already-clean；populated 0、心跳停止、canary 继续。另以 canary PID＋错误出生身份模拟 PID 复用，canary 未被误杀；不是实际 PID 回绕。默认只读 cgroup 容器在 mkdir 处 EROFS、未启动夹具；不是产品 doctor 已接线 |
 | macOS | macOS 27.0.1、arm64、Node 24.19.0、本机 Xcode SDK；无受限 entitlement 的 ad-hoc 能力二进制 | `-Wall -Wextra -Werror` 编译通过；UID 501 的 descendants-only 调用返回 `NOT_ENTITLED`（3），进程 exit **78**，workloadLaunches=0。无订阅、不调用传统全系统 ES、不申请 root／FDA。签名身份和已有 profile 的只读核查见下节 |
 
-Windows 源码：[native helper](../../scripts/probes/r0-windows-native.c)、[场景驱动](../../scripts/probes/r0-windows-native.cjs)。编译器只在隔离开发容器中安装；EXE 运行时不动态编译，也不依赖 PowerShell／CLR。PowerShell／任务调度器仅用于传输和以普通用户运行验证，不是产品运行依赖。`cancel` 场景调用与 normal 相同的 stop 原语，不是已经实现 CLI 取消接线。Job 名碰撞分支只关闭本次打开的句柄，不向原 Job 发停止命令。
+Windows 源码：[native helper](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-windows-native.c)、[场景驱动](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-windows-native.cjs)。编译器只在隔离开发容器中安装；EXE 运行时不动态编译，也不依赖 PowerShell／CLR。PowerShell／任务调度器仅用于传输和以普通用户运行验证，不是产品运行依赖。`cancel` 场景调用与 normal 相同的 stop 原语，不是已经实现 CLI 取消接线。Job 名碰撞分支只关闭本次打开的句柄，不向原 Job 发停止命令。
 
-Linux 源码：[恢复探针](../../scripts/probes/r0-linux-recovery.mjs)。新实验用 SQLite 写锁串行化两恢复者，且持锁等待清空；这是隔离机制证明，产品短事务＋恢复 lease／fence 尚待实现。先前[跨段与强杀原语](../../scripts/probes/r0-linux-cgroup.mjs)证据另存，没有把所有生命周期场景重新标为本批通过。
+Linux 源码：[恢复探针](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-linux-recovery.mjs)。新实验用 SQLite 写锁串行化两恢复者，且持锁等待清空；这是隔离机制证明，产品短事务＋恢复 lease／fence 尚待实现。先前[跨段与强杀原语](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-linux-cgroup.mjs)证据另存，没有把所有生命周期场景重新标为本批通过。
 
-macOS 源码：[能力检查](../../scripts/probes/r0-macos-es.c)、[可重复前置核查](../../scripts/probes/r0-macos-prerequisites.mjs)。入口 `node scripts/probes/r0-macos-prerequisites.mjs` 默认只编译未授权探针及检查公开签名元数据；会返回 78，而不是跳过后报成功。首轮 profile XML 转 JSON 遇到 Data 类型失败，已改为 plistlib 仅提取白名单字段后复跑；没有保存原始 profile、设备列表、证书邮件或私钥。
+macOS 源码：[能力检查](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-macos-es.c)、[可重复前置核查](https://github.com/Acfufu/lazyzcode/blob/main/scripts/probes/r0-macos-prerequisites.mjs)。入口 `node scripts/probes/r0-macos-prerequisites.mjs` 默认只编译未授权探针及检查公开签名元数据；会返回 78，而不是跳过后报成功。首轮 profile XML 转 JSON 遇到 Data 类型失败，已改为 plistlib 仅提取白名单字段后复跑；没有保存原始 profile、设备列表、证书邮件或私钥。
 
 ## 2. Apple 前置条件与需要用户介入的授权
 

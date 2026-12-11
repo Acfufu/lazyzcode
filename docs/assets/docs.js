@@ -44,3 +44,16 @@
   );
   sections.forEach((s) => io.observe(s));
 })();
+
+// Scrollable code blocks, wide tables and diagrams need keyboard access (axe: scrollable-region-focusable).
+(() => {
+  const mark = () => {
+    document.querySelectorAll("pre, table, .diagram").forEach((el) => {
+      if (el.scrollWidth > el.clientWidth) el.setAttribute("tabindex", "0");
+      else el.removeAttribute("tabindex");
+    });
+  };
+  mark();
+  let t = 0;
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(mark, 200); });
+})();

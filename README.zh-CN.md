@@ -1,8 +1,14 @@
 <div align="center">
 
-  <img src="docs/assets/logo.svg" alt="LazyZCode" width="120">
+  <img src="docs/assets/banner.svg" alt="LazyZCode — ZCode 本来就会写代码，LazyZCode 让它把活干完。" width="100%">
 
-  <h1>LazyZCode</h1>
+  <p align="center">
+    <a href="https://www.npmjs.com/package/lazyzcode"><img src="https://img.shields.io/npm/v/lazyzcode.svg" alt="npm version"></a>
+    <a href="https://www.npmjs.com/package/lazyzcode"><img src="https://img.shields.io/node/v/lazyzcode.svg" alt="required node version"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/npm/l/lazyzcode.svg" alt="license"></a>
+    <a href="https://github.com/Acfufu/lazyzcode/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/Acfufu/lazyzcode/ci.yml?branch=main&label=CI" alt="CI 状态"></a>
+  </p>
+
 
   <p><strong>ZCode 的纪律层。</strong><br />
   计划 → 执行 → 拿证据 → 不做完不停。</p>
@@ -39,6 +45,19 @@
 > ```bash
 > npm i -g lazyzcode && lzy install
 > ```
+
+## 目录
+
+- [🚀 安装（10 分钟）](#-安装10-分钟)
+- [⚡ CLI 命令](#-cli-命令)
+- [使用内置工作流](#使用内置工作流)
+- [💤 这是什么](#-这是什么)
+- [🧩 你会得到什么](#-你会得到什么)
+- [🆚 只有 LazyZCode 做到的十一件事](#-只有-lazyzcode-做到的十一件事)
+- [🧠 为什么「完成」需要证据](#-为什么完成需要证据)
+- [🏗️ 架构](#️-架构)
+- [🔒 安全与信任面](#-安全与信任面)
+- [📄 License](#-license)
 
 ## 🚀 安装（10 分钟）
 

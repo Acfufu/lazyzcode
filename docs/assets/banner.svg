@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="LazyZCode — ZCode already writes code. LazyZCode makes it finish.">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#111b26"/>
+      <stop offset="100%" stop-color="#070a0f"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#131c26" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" fill="url(#glow)"/>
+  <rect width="1200" height="360" fill="url(#grid)"/>
+
+  <svg x="64" y="62" width="104" height="104" viewBox="0 0 64 64">
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="#0c1219"/>
+    <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#283645" stroke-width="1.5"/>
+    <path d="M19 20 H45 L19 44 H37" stroke="#4fd6b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="44" r="4.6" fill="#f0b849"/>
+  </svg>
+
+  <text x="192" y="112" fill="#f3f8fc"
+        font-family="'SF Mono', Menlo, Consolas, monospace"
+        font-size="58" font-weight="600" letter-spacing="-2">LazyZCode</text>
+  <rect x="586" y="70" width="22" height="46" fill="#4fd6b8"/>
+  <text x="194" y="150" fill="#93a5b8"
+        font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="22" letter-spacing="1">The discipline layer for ZCode</text>
+
+  <text x="64" y="236" fill="#d5e0ec"
+        font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="36">ZCode already writes code.</text>
+  <text x="64" y="284" fill="#d5e0ec"
+        font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="36">LazyZCode makes it finish.</text>
+
+  <g font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <line x1="716" y1="74" x2="1104" y2="74" stroke="#283645" stroke-width="1"/>
+    <circle cx="726" cy="104" r="7" fill="none" stroke="#4fd6b8" stroke-width="2"/>
+    <text x="752" y="112" fill="#f3f8fc" font-size="24" font-weight="600">Finish</text>
+    <text x="1104" y="112" fill="#93a5b8" font-size="20" text-anchor="end">plan &amp; evidence gates</text>
+    <line x1="716" y1="134" x2="1104" y2="134" stroke="#1b2531" stroke-width="1"/>
+    <circle cx="726" cy="164" r="7" fill="none" stroke="#4fd6b8" stroke-width="2"/>
+    <text x="752" y="172" fill="#f3f8fc" font-size="24" font-weight="600">Remember</text>
+    <text x="1104" y="172" fill="#93a5b8" font-size="20" text-anchor="end">layered AGENTS.md</text>
+    <line x1="716" y1="194" x2="1104" y2="194" stroke="#1b2531" stroke-width="1"/>
+    <circle cx="726" cy="224" r="7" fill="#f0b849"/>
+    <text x="752" y="232" fill="#f3f8fc" font-size="24" font-weight="600">Keep going</text>
+    <text x="1104" y="232" fill="#93a5b8" font-size="20" text-anchor="end">scheduled wake-ups</text>
+    <line x1="716" y1="254" x2="1104" y2="254" stroke="#283645" stroke-width="1"/>
+    <text x="716" y="296" fill="#73879b" font-size="19">One discipline, three beats.</text>
+  </g>
+</svg>

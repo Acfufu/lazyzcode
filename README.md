@@ -1,8 +1,14 @@
 <div align="center">
 
-  <img src="docs/assets/logo.svg" alt="LazyZCode" width="120">
+  <img src="docs/assets/banner.svg" alt="LazyZCode — ZCode already writes code. LazyZCode makes it finish." width="100%">
 
-  <h1>LazyZCode</h1>
+  <p align="center">
+    <a href="https://www.npmjs.com/package/lazyzcode"><img src="https://img.shields.io/npm/v/lazyzcode.svg" alt="npm version"></a>
+    <a href="https://www.npmjs.com/package/lazyzcode"><img src="https://img.shields.io/node/v/lazyzcode.svg" alt="required node version"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/npm/l/lazyzcode.svg" alt="license"></a>
+    <a href="https://github.com/Acfufu/lazyzcode/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/Acfufu/lazyzcode/ci.yml?branch=main&label=CI" alt="CI status"></a>
+  </p>
+
 
   <p><strong>The discipline layer for ZCode.</strong><br />
   Plan → execute → take evidence → never stop half-done.</p>
@@ -42,6 +48,19 @@
 > ```bash
 > npm i -g lazyzcode && lzy install
 > ```
+
+## Contents
+
+- [🚀 Install (10 minutes)](#-install-10-minutes)
+- [⚡ CLI Commands](#-cli-commands)
+- [Use the built-in workflows](#use-the-built-in-workflows)
+- [💤 What is this?](#-what-is-this)
+- [🧩 What you get](#-what-you-get)
+- [🆚 Eleven things only LazyZCode does](#-eleven-things-only-lazyzcode-does)
+- [🧠 Why "done" needs evidence](#-why-done-needs-evidence)
+- [🏗️ Architecture](#️-architecture)
+- [🔒 Security & trust surface](#-security--trust-surface)
+- [📄 License](#-license)
 
 ## 🚀 Install (10 minutes)
 

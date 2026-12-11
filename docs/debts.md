@@ -55,7 +55,8 @@
 | # | 项 | 性质 |
 |---|---|---|
 | E1 | `docs/reports/` 下 4 张**预制静态 html**（`index.html` + pm / dev / full）不经任何布局、由 builder 整份复制，故留在自己的旧样式里：实测 CSS 规则 **75 条**（record 壳页 163）、`lang=zh-CN`、无主题开关、无 record 带，axe 违规浅色 **39 节点** color-contrast / 深色 **3 节点**——这是 record 换装后站内**唯一残留**的对比度违规面。**处置=不收编**：`docs/reports/review-against-reversed.md:7` 逐字把这四份列为「被复核对象」，`.lazyzcode/verify/` 下 62 份验收回执按路径引用 `lazyzcode-report-pm.html`——换外壳等于改动已归档的证据产物 | 定性已拍板，修法押后（触发 = 报告重生成时用同源 CSS 出稿，而非改历史文件） |
-| E2 | `docs/guide/en|zh.md` 两处 **`empty-table-header`**（窄屏 420×900 复测两主题各 1 条 × 2 节点）：表头首列 `<th>` 为空串，是内容侧 markdown 写法，非布局缺陷；record/首页两批页面均无此规则命中 | **已关账（2026-12-12 r6）**——补表头文案（`en.md:8` `| Section | Jump to |`、`zh.md:7` `| 章节 | 直达 |`），改动 2 文件 × 1 行；复测 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）与 **0/1**（developers）；前置读数 `empty-table-header:2` 见 `narrow-2026-12-12-r4.txt`，后置 `guide-th-2026-12-12-r6.txt` |
+| E2 | `docs/guide/en.md` 与 `zh.md` 两处 **`empty-table-header`**（窄屏 420×900 复测两主题各 1 条 × 2 节点）：表头首列 `<th>` 为空串，是内容侧 markdown 写法，非布局缺陷；record/首页两批页面均无此规则命中 | **已关账（2026-12-12 r6）**——补两列表头文案（`en.md:8` 填 Section / Jump to，`zh.md:7` 填 章节 / 直达），改动 2 文件 × 1 行；复测 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）与 **0/1**（developers）；前置读数 `empty-table-header:2` 见 `narrow-2026-12-12-r4.txt`，后置 `guide-th-2026-12-12-r6.txt` |
+| E3 | **表格单元格内的裸竖线静默吞内容**（GFM 与 kramdown 都在行内代码内部照样按竖线切列，超出表头列数的单元格直接丢弃，构建零报错）——一次性脚本查产物时撞到：本轮 r6 写的 E2 行「已关账」读数为 0，根因即单元格内 `docs/guide/en` 竖线 `zh.md` 这种写法。门已就位：`artifacts/pages-redraw/tools/check-table-pipes.mjs`（gitignored）扫 `docs/` 得 **249 张表 / 11 行列数与自身表头不符**，其中进产物的 **7 行 / 6 文件**：`debts.md:50`、`debts.md:51`（D2/D3 各多写一列，「已关账」不显示，处置文案被挤进「性质」列）；`developers/en.md:226`、`developers/zh.md:216`（正则行第二列「出现位置」说明整列消失，实测渲染只剩两个正则片段）；`research-crossplatform.md:108`、`research-lazycodex-to-zcode.md:86`（列被劈开、末列内容截断）；`spikes/v030-m3-report.md:24`（同型）。另 **4 行**位于 `_config.yml` 已排除的 `docs/reviews/`，不产物 | 既存内容债，**本轮只修自己新写的 E2 两行**（改为斜杠写法），他行一律不动；批量修法=转义竖线或改写措辞，可静态校验；该 check 尚未接进 `npm run check`（接入成本见对比页 knob 19） |
 
 ---
 
@@ -86,7 +87,7 @@
 | `rewriteMdLinks` 把绝对 URL 当相对链接拼 baseurl，产 12 条 `/lazyzcode/…/https:/github.com/…` 畸形 href（源 md 里单斜杠 `https:/` 计数为 0，纯本地缺陷） | 加 scheme 负向前瞻；重建产物中该 12 条**归零**，`dist-inventory` 的字面 Liquid 泄漏 **0 张** |
 | 本地标题口径与线上不同（线上 `jekyll-titles-from-headings` 用首个 H1，本地塞文件名） | builder 补 `firstHeading()`（跳过围栏、剥锚点后缀/链接/强调）；`<title>` **无重复**、116 张全部取 H1 |
 | 内容侧 92 条逃逸相对链接（77 条指 `docs/` 外仓库路径 + 9 条指仓库根文件 + 6 条指被排除目录）——线上同样是 404，是既存内容债而非重绘回归 | 改写 10 个 md 为 blob 绝对 URL；归一化逐字节比对证明**只有链接 target 变、正文未动**；抽 10 条生成的 blob URL 实测全 **200**；`scripts/docs-preview` 的 `npm run check` 首次 **exit 0**（`pages 120 / local links 1152 / broken 0`、`en 22/22`、`zh 22/22`）——此前长期红在 98。该 check 现为三条腿：`check-links` + `check-anchors` + 新增 `check-blob-links`（见 §2 S9） |
-| E2 内容侧 `empty-table-header`：`docs/guide/en|zh.md` 目录表首列 `<th>` 为空串，明暗两主题各命中 2 节点（`narrow-2026-12-12-r4.txt`）——record 壳页与首页无此命中，纯 markdown 写法 | 补表头文案（`en.md:8`、`zh.md:7` 各 1 行）；重建后 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）/ **0/1**（developers），证据 `guide-th-2026-12-12-r6.txt` |
+| E2 内容侧 `empty-table-header`：`docs/guide/en.md` 与 `zh.md` 目录表首列 `<th>` 为空串，明暗两主题各命中 2 节点（`narrow-2026-12-12-r4.txt`）——record 壳页与首页无此命中，纯 markdown 写法 | 补表头文案（`en.md:8`、`zh.md:7` 各 1 行）；重建后 12 跑（1280/420 × 明暗 × guide/en、guide/zh、developers/en）全 **v=0**，空表头 **0/7**（guide）/ **0/1**（developers），证据 `guide-th-2026-12-12-r6.txt` |
 
 ### 2026-10-01 关账三件（grill Q2「三清八留」）
 

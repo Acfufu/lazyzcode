@@ -39,7 +39,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-source-${{ github.run_attempt }}
           path: ${{ runner.temp }}/source.json
@@ -77,13 +77,13 @@ jobs:
         working-directory: release-source
       - run: node "$GITHUB_WORKSPACE/scripts/ci/package-negative.mjs" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/negative"
         working-directory: release-source
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-package-${{ github.run_attempt }}
           path: ${{ runner.temp }}/candidate/
           retention-days: 30
           if-no-files-found: error
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: release-negative-${{ github.run_attempt }}
@@ -120,7 +120,7 @@ jobs:
           path: ${{ runner.temp }}/candidate/
       - run: node "${{ github.workspace }}/scripts/ci/package-smoke.mjs" "${{ runner.temp }}/candidate" "${{ runner.temp }}/smoke"
         working-directory: release-source
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: release-smoke-${{ matrix.os }}-${{ matrix.node }}-${{ github.run_attempt }}
@@ -157,7 +157,7 @@ jobs:
         run: node scripts/ci/release-candidate.mjs seal "$RUNNER_TEMP/proof/source.json" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/smoke-receipts"
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.seal.outputs.artifact }}
           path: ${{ runner.temp }}/candidate/
